@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-mode="static">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>東西方四面鏡子 — 知己 SOLU</title>
+  <meta name="description" content="同時看八字、紫微斗數、西洋星盤與生命靈數，找出東西方系統共同指向的方向。">
+  <meta name="theme-color" content="#f6d3c4">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <script src="explore.js" type="module"></script>
+</head>
+<body data-page="explore">
+  <div class="aura" aria-hidden="true">
+    <div class="aura__blob aura__blob--1"></div><div class="aura__blob aura__blob--2"></div>
+    <div class="aura__blob aura__blob--3"></div><div class="aura__blob aura__blob--4"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="shell topbar">
+    <a class="wordmark" href="./" aria-label="知己 SOLU 首頁">
+      <span class="wordmark__zh">知己</span><span class="wordmark__en">SOLU</span>
+    </a>
+    <button class="lang" type="button" data-lang-toggle>EN</button>
+  </header>
+
+  <main class="shell flow">
+    <div>
+      <!-- 0 輸入 -->
+      <section class="step is-active" data-step="0" aria-labelledby="x-title">
+        <form class="step__panel" data-form="birth" novalidate>
+          <div class="intro">
+            <svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C12.6 7.2 16.8 11.4 24 12 16.8 12.6 12.6 16.8 12 24 11.4 16.8 7.2 12.6 0 12 7.2 11.4 11.4 7.2 12 0Z"/></svg>
+            <p class="eyebrow" data-i18n="x.eyebrow">Four Mirrors</p>
+            <h1 class="title" id="x-title" data-i18n="x.title">東西方四面鏡子</h1>
+            <p class="lede" data-i18n="x.lede">八字、紫微斗數、西洋星盤、生命靈數一起看。不是要找一個標準答案，而是看看不同文化的系統，在哪裡指向同一個你。</p>
+          </div>
+
+          <fieldset class="fieldset">
+            <legend data-i18n="x.f.date">出生日期（西元）</legend>
+            <div class="date-row">
+              <div class="field"><label class="visually-hidden" for="y" data-i18n="n.year">年</label><input class="input" id="y" name="y" inputmode="numeric" autocomplete="bday-year" placeholder="1990" maxlength="4"></div>
+              <div class="field"><label class="visually-hidden" for="m" data-i18n="n.month">月</label><input class="input" id="m" name="m" inputmode="numeric" autocomplete="bday-month" placeholder="月" maxlength="2" data-i18n-placeholder="n.month.ph"></div>
+              <div class="field"><label class="visually-hidden" for="d" data-i18n="n.day">日</label><input class="input" id="d" name="d" inputmode="numeric" autocomplete="bday-day" placeholder="日" maxlength="2" data-i18n-placeholder="n.day.ph"></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend data-i18n="x.f.time">出生時間（當地時鐘時間）</legend>
+            <div class="time-row" data-time-row>
+              <div class="field"><label class="visually-hidden" for="hh" data-i18n="x.f.hour">時</label><input class="input" id="hh" name="hh" inputmode="numeric" placeholder="時 0–23" maxlength="2" data-i18n-placeholder="x.f.hour.ph"></div>
+              <span class="time-row__sep" aria-hidden="true">:</span>
+              <div class="field"><label class="visually-hidden" for="mi" data-i18n="x.f.minute">分</label><input class="input" id="mi" name="mi" inputmode="numeric" placeholder="分" maxlength="2" data-i18n-placeholder="x.f.minute.ph"></div>
+            </div>
+            <button class="choice choice--sm" type="button" aria-pressed="false" data-unknown-time>
+              <span class="choice__dot" aria-hidden="true"></span><span data-i18n="x.f.unknown">我不知道出生時間</span>
+            </button>
+            <div class="reveal" data-reveal="window">
+              <p class="hint" data-i18n="x.f.window">八字的日柱在晚上 11 點換日。你知道自己是不是在晚上 11 點以前出生嗎？</p>
+              <div class="pill-row">
+                <button class="choice choice--sm" type="button" aria-pressed="false" data-window="before-23"><span class="choice__dot" aria-hidden="true"></span><span data-i18n="x.f.before23">11 點以前</span></button>
+                <button class="choice choice--sm" type="button" aria-pressed="false" data-window="after-23"><span class="choice__dot" aria-hidden="true"></span><span data-i18n="x.f.after23">11 點以後</span></button>
+                <button class="choice choice--sm" type="button" aria-pressed="true" data-window=""><span class="choice__dot" aria-hidden="true"></span><span data-i18n="x.f.nowindow">不確定</span></button>
+              </div>
+            </div>
+            <p class="hint" data-i18n="x.f.time.hint">不知道也沒關係。我們不會替你假設時間，只顯示能確定的部分。</p>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend data-i18n="x.f.place">出生地點</legend>
+            <label class="visually-hidden" for="city" data-i18n="x.f.place">出生地點</label>
+            <select class="input select" id="city" name="city" data-city></select>
+            <div class="reveal" data-reveal="manual">
+              <label class="small" for="tz" data-i18n="x.f.tz">時區</label>
+              <select class="input select" id="tz" name="tz" data-tz></select>
+              <div class="coord-row">
+                <div class="field"><label class="small" for="lat" data-i18n="x.f.lat">緯度（北為正）</label><input class="input" id="lat" name="lat" inputmode="decimal" placeholder="25.03"></div>
+                <div class="field"><label class="small" for="lon" data-i18n="x.f.lon">經度（東為正）</label><input class="input" id="lon" name="lon" inputmode="decimal" placeholder="121.56"></div>
+              </div>
+            </div>
+            <p class="hint" data-i18n="x.f.place.hint">地點用來決定時區與經緯度。西洋星盤的上升與宮位需要它。</p>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend data-i18n="x.f.gender">性別（選填）</legend>
+            <div class="pill-row" role="group" aria-label="性別" data-i18n-aria="x.f.gender">
+              <button class="choice choice--sm" type="button" aria-pressed="false" data-gender="female"><span class="choice__dot" aria-hidden="true"></span><span data-i18n="x.f.female">女</span></button>
+              <button class="choice choice--sm" type="button" aria-pressed="false" data-gender="male"><span class="choice__dot" aria-hidden="true"></span><span data-i18n="x.f.male">男</span></button>
+              <button class="choice choice--sm" type="button" aria-pressed="true" data-gender=""><span class="choice__dot" aria-hidden="true"></span><span data-i18n="x.f.nogender">不提供</span></button>
+            </div>
+            <p class="hint" data-i18n="x.f.gender.hint">傳統上，八字大運和紫微大限的順逆依性別區分。不提供也可以，只是紫微盤無法排出。</p>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend data-i18n="x.f.name">出生時的全名（英文或拼音，選填）</legend>
+            <label class="visually-hidden" for="fullname" data-i18n="x.f.name">名字</label>
+            <input class="input" id="fullname" name="fullname" autocomplete="name" placeholder="Lin Mei-Ling" maxlength="120">
+            <p class="hint" data-i18n="x.f.name.hint">用來計算生命靈數的表達數。中文名字請填護照或常用的拼音。</p>
+          </fieldset>
+
+          <div class="reveal" data-reveal="ambiguous">
+            <p class="hint" data-i18n="x.f.ambiguous">這個時間在當地剛好遇到夏令時間撥回，同一個鐘點出現兩次。請選擇你出生在哪一次：</p>
+            <div class="pill-row">
+              <button class="choice choice--sm" type="button" aria-pressed="false" data-ambiguous="earlier"><span class="choice__dot" aria-hidden="true"></span><span data-i18n="x.f.earlier">第一次（夏令時間）</span></button>
+              <button class="choice choice--sm" type="button" aria-pressed="false" data-ambiguous="later"><span class="choice__dot" aria-hidden="true"></span><span data-i18n="x.f.later">第二次（標準時間）</span></button>
+            </div>
+          </div>
+
+          <p class="error" role="alert" data-error></p>
+          <button class="btn btn--primary" type="submit" data-submit>
+            <span data-i18n="x.submit">看見四面鏡子裡的我</span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="small center" data-i18n="x.privacy">所有計算都在你的瀏覽器裡完成，輸入的資料不會送到任何伺服器。</p>
+        </form>
+      </section>
+
+      <!-- 1 結果（由 explore.js 以 DOM 組成） -->
+      <section class="step" data-step="1" aria-live="polite">
+        <div class="result" data-out="result"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

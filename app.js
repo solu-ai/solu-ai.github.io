@@ -1,4 +1,4 @@
-// 知己 SOLU 前端：雙語切換與生命靈數流程。計算一律呼叫伺服器 /api/numerology。
+// 知己 SOLU 前端：雙語切換與生命靈數流程。四面鏡子頁另見 explore.js（監聽 solu:lang 事件）。
 (() => {
   'use strict';
 
@@ -6,7 +6,7 @@
     'hero.eyebrow': 'Soul + You',
     'hero.title': 'The most important relationship in your life<br>is the one with <em>yourself</em>.',
     'hero.subtitle': 'Understand yourself. Find your own path.',
-    'hero.cta': 'Start free · Your Life Path',
+    'hero.cta': 'Start free · Four Mirrors', 'hero.cta2': 'Just my Life Path',
     'hero.more': 'About SOLU',
     'systems.eyebrow': 'Four Lenses',
     'systems.title': 'Four ways of seeing yourself',
@@ -49,6 +49,21 @@
     'n.disclaimer': 'Numerology is a symbolic tool for self-reflection. It is not a scientifically validated personality test and does not predict the future. Although it borrows the name of Pythagoras, the earliest English book we found describing this method was published in 1908.',
     'o.birthday': 'Birthday number', 'o.personalYear': 'Personal year', 'o.expression': 'Expression', 'o.soul': 'Soul urge', 'o.personality': 'Personality',
     'o.unsupported': 'Name numbers use Latin letters only. Try the romanized spelling of your name.',
+    'x.eyebrow': 'Four Mirrors', 'x.title': 'Four mirrors, East and West',
+    'x.lede': 'BaZi, Zi Wei Dou Shu, Western astrology and numerology, side by side. Not to find one right answer, but to see where systems from different cultures point to the same you.',
+    'x.f.date': 'Date of birth (Gregorian)', 'x.f.time': 'Time of birth (local clock time)', 'x.f.hour': 'Hour', 'x.f.minute': 'Minute',
+    'x.f.hour.ph': 'Hour 0–23', 'x.f.minute.ph': 'Min', 'x.f.unknown': "I don't know my birth time",
+    'x.f.time.hint': "That's fine. We never assume a time for you; we only show what can be known.",
+    'x.f.window': 'The BaZi day pillar changes at 11 pm. Do you know whether you were born before 11 pm?',
+    'x.f.before23': 'Before 11 pm', 'x.f.after23': 'After 11 pm', 'x.f.nowindow': 'Not sure',
+    'x.f.place': 'Place of birth', 'x.f.tz': 'Time zone', 'x.f.lat': 'Latitude (north +)', 'x.f.lon': 'Longitude (east +)',
+    'x.f.place.hint': 'Used for the time zone and coordinates. The Ascendant and houses need it.',
+    'x.f.gender': 'Gender (optional)', 'x.f.female': 'Female', 'x.f.male': 'Male', 'x.f.nogender': 'Prefer not to say',
+    'x.f.gender.hint': 'Traditionally, the direction of BaZi luck cycles and Zi Wei decades depends on gender. You can skip this, but the Zi Wei chart cannot be drawn without it.',
+    'x.f.name': 'Full birth name in Latin letters (optional)', 'x.f.name.hint': 'Used for the numerology Expression number. For a Chinese name, use your passport or usual romanization.',
+    'x.f.ambiguous': 'This clock time happened twice locally because daylight saving ended. Which one were you born in?',
+    'x.f.earlier': 'The first (daylight time)', 'x.f.later': 'The second (standard time)',
+    'x.submit': 'See me in four mirrors', 'x.privacy': 'Everything is calculated in your browser. Nothing you enter is sent to any server.',
     'e.date': 'Please enter a real date between 1900 and today.', 'e.choice': 'Please choose one option.', 'e.name': 'Please enter a name, or choose to skip.', 'e.server': 'Something went wrong. Please try again.',
   };
   const ZH = {
@@ -86,6 +101,7 @@
     });
     document.querySelectorAll('[data-lang-toggle]').forEach((b) => { b.textContent = lang === 'en' ? '中文' : 'EN'; });
     if (lastResult) renderResult(lastResult);
+    document.dispatchEvent(new CustomEvent('solu:lang', { detail: lang }));
   }
   document.querySelectorAll('[data-lang-toggle]').forEach((b) => b.addEventListener('click', () => {
     lang = lang === 'en' ? 'zh' : 'en';
