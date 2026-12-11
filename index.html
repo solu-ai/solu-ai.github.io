@@ -30,16 +30,18 @@
     <section class="shell hero">
       <div class="hero__inner">
         <svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C12.6 7.2 16.8 11.4 24 12 16.8 12.6 12.6 16.8 12 24 11.4 16.8 7.2 12.6 0 12 7.2 11.4 11.4 7.2 12 0Z"/></svg>
+        <h1 class="brand-title" aria-label="知己 SOLU"><span class="brand-title__zh">知己</span><span class="brand-title__en">SOLU</span></h1>
         <p class="eyebrow" data-i18n="hero.eyebrow">Soul + You</p>
-        <h1 class="display" data-i18n-html="hero.title">人生最重要的一段關係，<br>是<em>你與自己</em>的關係。</h1>
+        <p class="display" data-i18n-html="hero.title">人生最重要的一段關係，<br>是<em>你與自己</em>的關係。</p>
 
+        <p class="tagline" data-i18n="hero.tagline">認識自己・理解自己・成為自己</p>
+        <p class="subtitle" lang="en">Understand yourself. Find your own path.</p>
         <div class="hero__orb-wrap" aria-hidden="true">
           <svg class="sparkle sparkle--float sparkle--lg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.6 7.2 16.8 11.4 24 12 16.8 12.6 12.6 16.8 12 24 11.4 16.8 7.2 12.6 0 12 7.2 11.4 11.4 7.2 12 0Z"/></svg>
           <svg class="sparkle sparkle--float" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.6 7.2 16.8 11.4 24 12 16.8 12.6 12.6 16.8 12 24 11.4 16.8 7.2 12.6 0 12 7.2 11.4 11.4 7.2 12 0Z"/></svg>
           <div class="orb"></div>
         </div>
 
-        <p class="subtitle" data-i18n="hero.subtitle">Understand yourself. Find your own path.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="explore.html">
             <span data-i18n="hero.cta">免費開始・東西方四面鏡子</span>
@@ -56,30 +58,41 @@
         <h2 class="title" data-i18n="systems.title">四種看見自己的角度</h2>
         <p class="lede" data-i18n="systems.lede">每一套系統都由獨立程式計算，再由你自己決定哪些描述貼近你。</p>
       </div>
-      <div class="grid-4">
+      <div class="facets" role="img" aria-label="知己 SOLU 四個面向：八字看天賦與特質，紫微斗數看人生領域，西洋星盤看內在與情緒，生命靈數看成長與方向" data-i18n-aria="facets.aria">
+        <div class="facets__ring" aria-hidden="true"></div>
+        <div class="facets__line facets__line--v" aria-hidden="true"></div>
+        <div class="facets__line facets__line--h" aria-hidden="true"></div>
+        <div class="facets__core"><b>知己</b><span>SOLU</span></div>
+        <div class="facet facet--bazi"><b data-i18n="facet.bazi">八字</b><span data-i18n="facet.bazi.d">天賦與特質</span></div>
+        <div class="facet facet--ziwei"><b data-i18n="facet.ziwei">紫微斗數</b><span data-i18n="facet.ziwei.d">人生領域</span></div>
+        <div class="facet facet--astro"><b data-i18n="facet.astro">西洋星盤</b><span data-i18n="facet.astro.d">內在與情緒</span></div>
+        <div class="facet facet--num"><b data-i18n="facet.num">生命靈數</b><span data-i18n="facet.num.d">成長與方向</span></div>
+        <a class="facets__down" href="#lenses" aria-label="看四個面向的說明" data-i18n-aria="facets.down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="grid-4" id="lenses">
         <article class="card system-card">
           <div class="system-card__glyph" aria-hidden="true">數</div>
           <span class="card__tag" data-i18n="sys.num.tag">Numerology</span>
           <h3 data-i18n="sys.num.name">生命靈數</h3>
-          <p data-i18n="sys.num.desc">從出生日期與名字推算的數字，作為思考個人節奏的起點。</p>
+          <p data-i18n="sys.num.desc">成長與方向：從出生日期與名字推算的數字，看你的人生節奏與成長方向。</p>
         </article>
         <article class="card system-card">
           <div class="system-card__glyph" aria-hidden="true">命</div>
           <span class="card__tag" data-i18n="sys.bazi.tag">BaZi</span>
           <h3 data-i18n="sys.bazi.name">八字</h3>
-          <p data-i18n="sys.bazi.desc">以出生時刻的天干地支，觀看五行之間的平衡與流動。</p>
+          <p data-i18n="sys.bazi.desc">天賦與特質：以出生時刻的天干地支，看你與生俱來的特質與五行的流動。</p>
         </article>
         <article class="card system-card">
           <div class="system-card__glyph" aria-hidden="true">星</div>
           <span class="card__tag" data-i18n="sys.ziwei.tag">Zi Wei Dou Shu</span>
           <h3 data-i18n="sys.ziwei.name">紫微斗數</h3>
-          <p data-i18n="sys.ziwei.desc">以十二宮位與星曜組合，描繪生活不同面向的象徵地圖。</p>
+          <p data-i18n="sys.ziwei.desc">人生領域：以十二宮位與星曜，看工作、關係、財務等不同人生領域。</p>
         </article>
         <article class="card system-card">
           <div class="system-card__glyph" aria-hidden="true">宿</div>
           <span class="card__tag" data-i18n="sys.astro.tag">Astrology</span>
           <h3 data-i18n="sys.astro.name">西洋星盤</h3>
-          <p data-i18n="sys.astro.desc">以出生當下的行星位置與宮位，提供另一種自我描述的語言。</p>
+          <p data-i18n="sys.astro.desc">內在與情緒：以出生當下的行星位置，看你的內在需要與情緒模式。</p>
         </article>
       </div>
     </section>

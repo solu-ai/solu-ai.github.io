@@ -318,3 +318,70 @@ a { color: inherit; }
 }
 .chip__note { color: var(--ink-soft); font-size: 12px; }
 .pillars td, .pillars thead th { text-align: center; white-space: pre-line; }
+
+/* 首頁品牌標題 */
+.brand-title { margin: 0; display: grid; justify-items: center; gap: 6px; font-weight: 300; }
+.brand-title__zh { font-family: var(--serif-zh); font-weight: 300; font-size: clamp(56px, 10vw, 96px); letter-spacing: 0.4em; padding-left: 0.4em; line-height: 1.1; }
+.brand-title__en { font-family: var(--serif-en); font-weight: 300; font-size: clamp(18px, 2.4vw, 24px); letter-spacing: 0.9em; padding-left: 0.9em; color: var(--ink-soft); }
+.tagline { margin: 0; font-family: var(--serif-zh); font-weight: 400; font-size: clamp(17px, 2.2vw, 21px); letter-spacing: 0.3em; padding-left: 0.3em; }
+
+/* ───────── 四面鏡子：中央核心＋四角系統 ───────── */
+.mirror { position: relative; width: min(820px, 100%); display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: 'num bazi' 'center center' 'ziwei astro'; row-gap: 0; margin: 10px 0 6px; }
+.mirror__corner { display: grid; gap: 2px; justify-items: center; text-align: center; position: relative; z-index: 2; padding: 0 8px; }
+.mirror__corner p { margin: 0; }
+.mirror__corner--numerology { grid-area: num; margin-bottom: -40px; }
+.mirror__corner--bazi { grid-area: bazi; margin-bottom: -40px; }
+.mirror__corner--ziwei { grid-area: ziwei; margin-top: -40px; }
+.mirror__corner--astrology { grid-area: astro; margin-top: -40px; }
+.mirror__sys { font-family: var(--serif-zh); font-size: 15px; letter-spacing: 0.4em; padding-left: 0.4em; color: var(--ink-soft); }
+.mirror__main { font-family: var(--serif-zh); font-weight: 500; font-size: clamp(20px, 3vw, 28px); letter-spacing: 0.08em; color: var(--ink); font-variant-numeric: lining-nums; }
+.mirror__nick { font-size: 15px; letter-spacing: 0.16em; color: var(--ink-soft); }
+.mirror__corner.is-missing .mirror__main, .mirror__corner.is-missing .mirror__nick { opacity: 0.55; }
+.mirror__center { grid-area: center; position: relative; display: grid; place-items: center; padding: 70px 0; }
+.mirror__ring { position: absolute; width: min(86vw, 500px); aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.85); box-shadow: 0 0 40px rgba(255, 255, 255, 0.5) inset; }
+.mirror__ring::after { content: ''; position: absolute; inset: 22px; border-radius: 50%; border: 3px dotted rgba(255, 255, 255, 0.75); }
+.mirror__spark { position: absolute; top: calc(50% - min(43vw, 250px) - 26px); width: 52px; height: 52px; z-index: 3; }
+.mirror__orb { --orb-size: min(64vw, 360px); }
+.mirror__count { margin: 0; font-size: 15px; letter-spacing: 0.24em; padding-left: 0.24em; font-weight: 500; font-variant-numeric: lining-nums; }
+.mirror__title { margin: 4px 0; font-family: var(--serif-zh); font-weight: 500; font-size: clamp(38px, 8vw, 58px); letter-spacing: 0.12em; padding-left: 0.12em; line-height: 1.2; }
+.mirror__sub { margin: 0; font-size: 15px; letter-spacing: 0.4em; padding-left: 0.4em; }
+@media (max-width: 560px) {
+  .mirror__center { padding: 48px 0; }
+  .mirror__corner--numerology, .mirror__corner--bazi { margin-bottom: -20px; }
+  .mirror__corner--ziwei, .mirror__corner--astrology { margin-top: -20px; }
+  .mirror__sys { font-size: 13px; letter-spacing: 0.2em; }
+  .mirror__nick { font-size: 13px; letter-spacing: 0.08em; }
+}
+
+/* 工作方向 */
+.work-card { display: grid; gap: 12px; border: 1px solid rgba(242, 134, 149, 0.4); }
+.work-card h4, .theme-card h4 { margin: 10px 0 0; font-family: var(--serif-zh); font-weight: 500; font-size: 15px; letter-spacing: 0.14em; color: var(--ember); }
+.work-card__pair { font-family: var(--serif-zh); letter-spacing: 0.2em; color: var(--ink-soft) !important; }
+.work-card__name { font-size: clamp(28px, 4vw, 36px) !important; letter-spacing: 0.2em !important; margin: 0 !important; }
+.chip--job { padding: 7px 16px; font-size: 14px; background: linear-gradient(100deg, rgba(255, 255, 255, 0.9), rgba(253, 236, 228, 0.9)); border-color: rgba(201, 67, 43, 0.22); }
+.steps-list { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; color: var(--ink); font-weight: 300; }
+.steps-list li::marker { color: var(--ember); font-family: var(--serif-en); font-variant-numeric: lining-nums; }
+.hero .orb { --orb-size: min(52vw, 280px); }
+.hero .display { font-size: clamp(24px, 4vw, 42px); }
+
+/* ───────── 首頁四個面向圖 ───────── */
+.facets { container-type: inline-size; --c: 27cqw; --core: 30cqw; position: relative; width: min(640px, 100%); aspect-ratio: 1; margin: 0 auto 64px; }
+.facets__ring { position: absolute; inset: 13%; border-radius: 50%; border: 2px dashed rgba(156, 132, 110, 0.55); }
+.facets__line { position: absolute; background: rgba(156, 132, 110, 0.6); }
+.facets__line--v { left: calc(50% - 1.5px); width: 3px; top: 13%; bottom: 13%; }
+.facets__line--h { top: calc(50% - 1.5px); height: 3px; left: 13%; right: 13%; }
+.facets__core, .facet { position: absolute; border-radius: 50%; display: grid; place-content: center; text-align: center; transform: translate(-50%, -50%); }
+.facets__core { left: 50%; top: 50%; width: var(--core); height: var(--core); background: radial-gradient(circle at 35% 30%, #b39f86, #9a8770 70%); color: #fff; box-shadow: 0 20px 40px -20px rgba(80, 60, 40, 0.5); }
+.facets__core b { font-family: var(--serif-zh); font-weight: 500; font-size: 8.5cqw; letter-spacing: 0.06em; line-height: 1.1; }
+.facets__core span { font-family: var(--sans-zh); font-size: 4cqw; letter-spacing: 0.08em; }
+.facet { width: var(--c); height: var(--c); gap: 2px; color: #3f3631; box-shadow: 0 16px 30px -20px rgba(80, 60, 40, 0.45); }
+.facet b { font-family: var(--sans-zh); font-weight: 500; font-size: 5cqw; letter-spacing: 0.04em; }
+.facet span { font-size: 3cqw; letter-spacing: 0.06em; }
+.facet--bazi { left: 50%; top: 13%; background: linear-gradient(180deg, #efe6da 0%, #dac9ae 30%); }
+.facet--ziwei { left: 87%; top: 50%; background: #dbd3e3; }
+.facet--astro { left: 50%; top: 87%; background: #c9d3de; }
+.facet--num { left: 13%; top: 50%; background: #cfdbca; }
+.facets__down { position: absolute; left: 50%; top: calc(87% + var(--c) / 2); transform: translate(-50%, -50%); width: 46px; height: 46px; border-radius: 50%; background: #fff; display: grid; place-items: center; color: var(--ink); box-shadow: 0 6px 16px rgba(80, 60, 40, 0.2); }
+.facets__down svg { width: 22px; height: 22px; }
+@media (max-width: 560px) { .facet b { font-size: 15px; } .facet span { font-size: 11px; letter-spacing: 0; } }
+.sys-card__facet { margin-top: -8px !important; color: var(--ember) !important; letter-spacing: 0.2em; font-size: 14px; }

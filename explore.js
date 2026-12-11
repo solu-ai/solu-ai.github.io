@@ -16,6 +16,13 @@ const T = {
     'e.place': '請選擇出生地點。', 'e.coord': '請填寫時區，以及有效的緯度（−90～90）和經度（−180～180）。',
     'e.ambiguous': '請在上方選擇你出生在重複時段的哪一次。', 'e.nonexistent': '這個時間在當地因為夏令時間開始而被跳過，實際上不存在。請確認出生證明上的時間。',
     'e.engine': '排盤引擎載入失敗，請重新整理頁面再試一次。', 'e.other': '無法計算這筆資料：',
+    coreCount: (n, of) => `${n}/${of} 套系統${n >= 2 ? '一致' : '提到'}`, coreSub: '你的核心天賦',
+    cNum: (v) => `數字 ${v}`, cDm: (z, el) => `日主 ${z}${el}`, cPalace: (x) => `命宮 ${x}`, cSun: (x) => `太陽 ${x}`, cMoon: (x) => `月亮 ${x}`,
+    cPending: '待定', cNeedTime: '需要出生時間', cNeedGender: '需要性別', cBorrowed: '（借遷移宮）',
+    workEyebrow: 'Work Compass', workTitle: '你的工作方向', workLede: '把共鳴最強的兩個主題放在一起看，會比單看一個更具體。',
+    pairTag: '你的組合', tryJobs: '可以試試的工作', envTitle: '適合你的工作環境', stepsTitle: '這個月就能做的三件小事',
+    jobsNote: '這些是可以嘗試的方向，不是唯一答案。真正適不適合，做做看最準。',
+    jobsTitle: '適合的工作', growthTitle: '成長提醒',
     eyebrow: 'Four Mirrors', topLabel: (n) => `${n} 套系統共鳴`, noTop: '各有側重',
     heading: '東西方系統在哪裡遇見同一個你', used: (s) => `這次參與對照：${s}`,
     draftTitle: '關於這份解讀', draft: '排盤數據由程式計算，可以拿去和其他軟體對照。主題與解讀文字是 AI 草稿（Claude 為知己撰寫），依各系統通行的象徵聯想用自己的話寫成，不是古籍引文，也尚未經命理或心理專業審核。跨系統相同不代表科學證明，只是值得你留意的線索。',
@@ -63,6 +70,13 @@ const T = {
     'e.place': 'Please choose your place of birth.', 'e.coord': 'Please enter a time zone and valid latitude (−90 to 90) and longitude (−180 to 180).',
     'e.ambiguous': 'Please choose above which of the repeated hours you were born in.', 'e.nonexistent': 'That clock time was skipped locally when daylight saving began, so it never existed. Please check the time on your birth record.',
     'e.engine': 'The chart engine failed to load. Please refresh and try again.', 'e.other': 'Could not calculate this input: ',
+    coreCount: (n, of) => (n >= 2 ? `${n}/${of} systems agree` : `${n}/${of} system mentions this`), coreSub: 'Your core gift',
+    cNum: (v) => `Number ${v}`, cDm: (z, el) => `Day Master ${z} ${el}`, cPalace: (x) => `Life palace ${x}`, cSun: (x) => `Sun ${x}`, cMoon: (x) => `Moon ${x}`,
+    cPending: 'Pending', cNeedTime: 'Needs birth time', cNeedGender: 'Needs gender', cBorrowed: '(borrowed)',
+    workEyebrow: 'Work Compass', workTitle: 'Your work directions', workLede: 'Reading your two strongest themes together is more specific than either alone.',
+    pairTag: 'Your combination', tryJobs: 'Jobs worth trying', envTitle: 'Where you may work best', stepsTitle: 'Three small things to try this month',
+    jobsNote: 'These are directions to try, not the only answers. Trying is the best way to find out what fits.',
+    jobsTitle: 'Jobs that may fit', growthTitle: 'Growth note',
     eyebrow: 'Four Mirrors', topLabel: (n) => `${n} systems agree`, noTop: 'Many sides',
     heading: 'Where East and West meet the same you', used: (s) => `Systems compared this time: ${s}`,
     draftTitle: 'About these readings', draft: 'Chart data is calculated by software and can be checked against other tools. Themes and descriptions are AI drafts written by Claude for SOLU, in our own words from commonly shared symbolism. They are not classical quotations and have not yet been reviewed by practitioners or psychologists. Agreement across systems is not scientific proof, only a clue worth noticing.',
@@ -109,6 +123,7 @@ const RELATION_ZH = {
   'branch-three-harmony': '地支三合', 'branch-half-harmony': '地支半合', 'branch-directional': '地支三會', 'branch-harm': '地支六害',
   'branch-punishment': '地支相刑', 'branch-self-punishment': '地支自刑', 'branch-destruction': '地支相破',
 };
+const FACET = { bazi: ['看天賦與特質', 'Gifts & traits'], ziwei: ['看人生領域', 'Life areas'], astrology: ['看內在與情緒', 'Inner world & emotions'], numerology: ['看成長與方向', 'Growth & direction'] };
 const WARN_EN = { 'pre-1970-tz-data': 'Before 1970, IANA time zone and daylight-saving data is only guaranteed for major cities. Please check what clock time was actually used where you were born.' };
 const PALACE_ORDER = ['命宮', '兄弟', '夫妻', '子女', '財帛', '疾厄', '遷移', '僕役', '官祿', '田宅', '福德', '父母'];
 
@@ -308,24 +323,117 @@ function evidenceChip(e) {
   return h('li', 'chip', h('span', 'chip__sys', sysName(e.system)), L(e.label), e.certainty === 'self-reported' ? h('span', 'chip__note', lang === 'en' ? '(your time window)' : '（依自述時段）') : null);
 }
 
+function jobChips(list) {
+  return h('ul', 'chips chips--jobs', list.map((x) => h('li', 'chip chip--job', x)));
+}
+
 function themeCard(t, ev, kind) {
   const tx = themeText(t.key);
   const items = ev.filter((e) => e.themes.includes(t.key));
   const card = h('article', `card theme-card theme-card--${kind}`);
   card.append(
     h('span', 'card__tag', kind === 'res' ? tr('topLabel')(t.systems.length) : tr('onlyBy')(sysName(t.systems[0]))),
-    h('h3', null, tx.name),
+    h('h3', null, tx.title),
     h('p', null, tx.summary),
     h('ul', 'chips', items.map(evidenceChip)),
+    h('h4', null, tr('jobsTitle')),
+    jobChips(kind === 'res' ? tx.jobs : tx.jobs.slice(0, 4)),
   );
   if (kind === 'res') {
     card.append(
-      h('h4', null, tr('directions')),
-      h('ul', 'directions', tx.directions.map((x) => h('li', null, x))),
+      h('h4', null, tr('envTitle')), h('p', null, tx.work_style),
+      h('h4', null, tr('growthTitle')), h('p', null, tx.growth),
       h('p', 'quote', h('span', null, tr('ask')), tx.question),
     );
   }
   return card;
+}
+
+// 四面鏡子：中央核心主題，四角各系統的代表位置
+function corner(s, p, charts) {
+  const ev = p.evidence.filter((e) => e.system === s);
+  const D = E.DRAFTS;
+  let main = tr('cPending'); let sub = tr('cNeedTime');
+  if (s === 'numerology' && charts.numerology) {
+    const v = charts.numerology.life_path.value;
+    main = tr('cNum')(v); sub = D.numerology_number[String(v)]?.[lang].nick ?? '';
+  }
+  if (s === 'bazi') {
+    const dm = ev.find((e) => e.key.startsWith('day_master:'))?.key.split(':')[1];
+    if (dm) {
+      const el = { 甲: 'wood', 乙: 'wood', 丙: 'fire', 丁: 'fire', 戊: 'earth', 己: 'earth', 庚: 'metal', 辛: 'metal', 壬: 'water', 癸: 'water' }[dm];
+      main = tr('cDm')(dm, tr('el')[el]); sub = D.bazi_day_master[dm][lang].nick;
+    }
+  }
+  if (s === 'ziwei') {
+    const life = ev.filter((e) => e.key.startsWith('命宮:'));
+    if (life.length) {
+      const stars = life.map((e) => e.key.split(':')[1]);
+      main = tr('cPalace')(stars.map((x) => (lang === 'en' ? D.ziwei_major_star[x].en.name.split(' (')[0] : x)).join(lang === 'en' ? ' · ' : '・'));
+      sub = stars.map((x) => D.ziwei_major_star[x][lang].nick).join(lang === 'en' ? ' · ' : '・') + (life[0].note ? ` ${tr('cBorrowed')}` : '');
+    } else if (charts.ziwei?.status === 'unavailable') {
+      sub = tr('cNeedGender');
+    }
+  }
+  if (s === 'astrology') {
+    const sun = ev.find((e) => e.key.startsWith('Sun:'));
+    const moon = ev.find((e) => e.key.startsWith('Moon:'));
+    if (sun) main = tr('cSun')(signName(sun.key.split(':')[1]));
+    sub = moon ? tr('cMoon')(signName(moon.key.split(':')[1])) : `${tr('cMoon')('')}${tr('cPending')}`;
+  }
+  const missing = !ev.length;
+  return h('div', `mirror__corner mirror__corner--${s}${missing ? ' is-missing' : ''}`,
+    h('p', 'mirror__sys', sysName(s)), h('p', 'mirror__main', main), h('p', 'mirror__nick', sub));
+}
+
+function mirror(p, charts) {
+  const core = p.core;
+  const spark = () => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('class', 'sparkle mirror__spark'); svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('fill', 'currentColor'); path.setAttribute('d', 'M12 0C12.6 7.2 16.8 11.4 24 12 16.8 12.6 12.6 16.8 12 24 11.4 16.8 7.2 12.6 0 12 7.2 11.4 11.4 7.2 12 0Z');
+    svg.append(path);
+    return svg;
+  };
+  return h('div', 'mirror',
+    corner('numerology', p, charts), corner('bazi', p, charts),
+    h('div', 'mirror__center', h('div', 'mirror__ring'), spark(),
+      h('div', 'orb mirror__orb', h('div', 'orb__content', h('div', null,
+        core ? h('p', 'mirror__count', tr('coreCount')(core.systems.length, core.of)) : null,
+        h('p', 'mirror__title', core ? themeText(core.key).title : tr('noTop')),
+        core ? h('p', 'mirror__sub', tr('coreSub')) : null)))),
+    corner('ziwei', p, charts), corner('astrology', p, charts));
+}
+
+function workSection(p) {
+  if (!p.core) return [];
+  const core = themeText(p.core.key);
+  const out = [sectionHead(tr('workEyebrow'), tr('workTitle'), p.pair ? tr('workLede') : null)];
+  const card = h('article', 'card wide work-card');
+  if (p.pair) {
+    const pair = E.DRAFTS.theme_pairs[p.pair.key][lang];
+    const [a, b] = p.pair.themes.map(themeText);
+    card.append(
+      h('span', 'card__tag', tr('pairTag')),
+      h('p', 'work-card__pair', `${a.title} × ${b.title}`),
+      h('h3', 'work-card__name', pair.title),
+      h('h4', null, tr('tryJobs')),
+      jobChips([...pair.jobs, ...core.jobs.filter((j) => !pair.jobs.some((x) => x.includes(j) || j.includes(x))).slice(0, 3)]),
+      h('h4', null, tr('envTitle')),
+      h('ul', 'directions', [a.work_style, b.work_style].map((x) => h('li', null, x))),
+    );
+  } else {
+    card.append(h('span', 'card__tag', tr('pairTag')), h('h3', 'work-card__name', core.title), h('h4', null, tr('tryJobs')), jobChips(core.jobs),
+      h('h4', null, tr('envTitle')), h('p', null, core.work_style));
+  }
+  card.append(
+    h('h4', null, tr('stepsTitle')),
+    h('ol', 'steps-list', core.first_steps.map((x) => h('li', null, x))),
+    h('p', 'small', tr('jobsNote')),
+  );
+  out.push(card);
+  return out;
 }
 
 function sectionHead(eyebrow, title, lede) {
@@ -335,18 +443,16 @@ function sectionHead(eyebrow, title, lede) {
 function render() {
   const root = $('[data-out="result"]');
   const { profile: p, birth, charts, errors } = state;
-  const top = p.resonance[0];
   root.replaceChildren();
 
-  // 標題與球體
+  // 四面鏡子
   root.append(
     h('p', 'eyebrow', tr('eyebrow')),
-    h('div', 'orb orb--md', h('div', 'orb__content', h('div', null,
-      h('div', 'orb__word', top ? themeText(top.key).name : tr('noTop')),
-      top ? h('div', 'result__label', tr('topLabel')(top.systems.length)) : null))),
     h('h1', 'title', tr('heading')),
+    mirror(p, charts),
     h('p', 'lede', tr('used')(p.systems_contributing.map(sysName).join(lang === 'en' ? ' · ' : '・'))),
   );
+  root.append(...workSection(p));
 
   root.append(h('aside', 'notice', h('strong', null, tr('draftTitle')), h('p', null, tr('draft'))));
 
@@ -361,7 +467,7 @@ function render() {
     root.append(sectionHead(tr('singleEyebrow'), tr('singleTitle'), tr('singleLede')));
     root.append(h('div', 'theme-grid', p.single_view.map((t) => themeCard(t, p.evidence, 'single'))));
   }
-  if (p.quiet.length) root.append(h('p', 'small wide', tr('quiet')(p.quiet.map((k) => themeText(k).name).join(lang === 'en' ? ', ' : '、'))));
+  if (p.quiet.length) root.append(h('p', 'small wide', tr('quiet')(p.quiet.map((k) => themeText(k).title).join(lang === 'en' ? ', ' : '、'))));
 
   if (p.needs_time.length) {
     root.append(h('article', 'card wide needs', h('h3', null, tr('needsTitle')), h('p', null, tr('needsLede')),
@@ -400,7 +506,7 @@ function render() {
 
 function systemCard(s, ev, chart, error) {
   const card = h('article', 'card sys-card');
-  card.append(h('span', 'card__tag', E.systemName(s, lang === 'en' ? 'zh' : 'en')), h('h3', null, sysName(s)));
+  card.append(h('span', 'card__tag', E.systemName(s, lang === 'en' ? 'zh' : 'en')), h('h3', null, sysName(s)), h('p', 'sys-card__facet', FACET[s][lang === 'en' ? 1 : 0]));
   if (error) {
     card.append(h('p', 'error', `${tr('error')}：${error}`));
     return card;
