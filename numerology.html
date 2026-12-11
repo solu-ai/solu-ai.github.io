@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-mode="static">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>生命靈數 — 知己 SOLU</title>
+  <meta name="theme-color" content="#f6d3c4">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="numerology">
+  <div class="aura" aria-hidden="true">
+    <div class="aura__blob aura__blob--1"></div><div class="aura__blob aura__blob--2"></div>
+    <div class="aura__blob aura__blob--3"></div><div class="aura__blob aura__blob--4"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="shell topbar">
+    <a class="wordmark" href="./" aria-label="知己 SOLU 首頁">
+      <span class="wordmark__zh">知己</span><span class="wordmark__en">SOLU</span>
+    </a>
+    <button class="lang" type="button" data-lang-toggle>EN</button>
+  </header>
+
+  <main class="shell flow">
+    <div>
+      <div class="progress" aria-hidden="true"><div class="progress__bar" data-progress></div></div>
+
+      <!-- 0 開場 -->
+      <section class="step is-active" data-step="0" aria-labelledby="s0-title">
+        <div class="step__panel intro">
+          <svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C12.6 7.2 16.8 11.4 24 12 16.8 12.6 12.6 16.8 12 24 11.4 16.8 7.2 12.6 0 12 7.2 11.4 11.4 7.2 12 0Z"/></svg>
+          <p class="eyebrow" data-i18n="n.intro.eyebrow">Life Path</p>
+          <h1 class="title" id="s0-title" data-i18n="n.intro.title">先從一個數字開始</h1>
+          <p class="lede" data-i18n="n.intro.lede">生命靈數只需要你的生日。把它當成一面鏡子，看看哪些描述像你、哪些不像。</p>
+          <button class="btn btn--primary" type="button" data-next>
+            <span data-i18n="n.start">開始</span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="small" data-i18n="n.privacy">你輸入的資料只用來計算，不會被儲存。</p>
+        </div>
+      </section>
+
+      <!-- 1 生日 -->
+      <section class="step" data-step="1" aria-labelledby="s1-title">
+        <form class="step__panel" data-form="date" novalidate>
+          <button class="back" type="button" data-back>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-i18n="n.back">上一步</span>
+          </button>
+          <span class="step__index">01 / 02</span>
+          <h2 class="title" id="s1-title" data-i18n="n.date.title">你的生日是哪一天？</h2>
+          <p class="hint" data-i18n="n.date.hint">請填身分證件上的西元日期。</p>
+          <div class="date-row">
+            <div class="field"><label class="visually-hidden" for="y" data-i18n="n.year">年</label><input class="input" id="y" name="y" inputmode="numeric" autocomplete="bday-year" placeholder="1990" maxlength="4" data-i18n-placeholder="n.year.ph"></div>
+            <div class="field"><label class="visually-hidden" for="m" data-i18n="n.month">月</label><input class="input" id="m" name="m" inputmode="numeric" autocomplete="bday-month" placeholder="月" maxlength="2" data-i18n-placeholder="n.month.ph"></div>
+            <div class="field"><label class="visually-hidden" for="d" data-i18n="n.day">日</label><input class="input" id="d" name="d" inputmode="numeric" autocomplete="bday-day" placeholder="日" maxlength="2" data-i18n-placeholder="n.day.ph"></div>
+          </div>
+          <p class="error" role="alert" data-error="date"></p>
+          <button class="btn btn--primary" type="submit">
+            <span data-i18n="n.next">下一步</span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+      </section>
+
+      <!-- 2 名字（選填） -->
+      <section class="step" data-step="2" aria-labelledby="s2-title">
+        <form class="step__panel" data-form="name" novalidate>
+          <button class="back" type="button" data-back>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-i18n="n.back">上一步</span>
+          </button>
+          <span class="step__index">02 / 02</span>
+          <h2 class="title" id="s2-title" data-i18n="n.name.title">想加入你的名字嗎？</h2>
+          <p class="hint" data-i18n="n.name.hint">名字可以算出另外三個數字。這一步可以跳過。</p>
+          <div class="choices" role="group" aria-labelledby="s2-title">
+            <button class="choice" type="button" aria-pressed="false" data-choice="skip">
+              <span class="choice__dot" aria-hidden="true"></span><span data-i18n="n.name.skip">先只看生日</span>
+              <svg class="choice__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="choice" type="button" aria-pressed="false" data-choice="name">
+              <span class="choice__dot" aria-hidden="true"></span><span data-i18n="n.name.add">加入英文或拼音名字</span>
+              <svg class="choice__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="reveal" data-reveal="name">
+            <label class="visually-hidden" for="fullname" data-i18n="n.name.label">名字</label>
+            <input class="input" id="fullname" name="fullname" autocomplete="name" placeholder="Lin Mei-Ling" maxlength="120">
+            <p class="hint" data-i18n="n.name.note">這套字母對照只適用英文字母。中文名字請填護照或常用的拼音。</p>
+          </div>
+          <p class="error" role="alert" data-error="name"></p>
+          <button class="btn btn--primary" type="submit" data-submit disabled>
+            <span data-i18n="n.see">看見我的數字</span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+      </section>
+
+      <!-- 3 結果 -->
+      <section class="step" data-step="3" aria-labelledby="s3-title" aria-live="polite">
+        <div class="result">
+          <p class="eyebrow" data-i18n="n.r.eyebrow">Your Life Path</p>
+          <div class="orb">
+            <div class="orb__content">
+              <div><div class="result__num" data-out="lp"></div><div class="result__label" data-i18n="n.r.label">生命靈數</div></div>
+            </div>
+          </div>
+          <h2 class="visually-hidden" id="s3-title" data-i18n="n.r.label">生命靈數</h2>
+          <span class="badge" data-out="master-badge" hidden data-i18n="n.r.master">大師數：計算時不再縮減</span>
+
+          <div class="result-grid">
+            <article class="card">
+              <span class="card__tag" data-i18n="n.r.how">How it's counted</span>
+              <h3 data-i18n="n.r.how.t">計算方式</h3>
+              <p class="calc" data-out="calc"></p>
+              <p class="small" data-i18n="n.r.how.note">月、日、年各自縮減後相加，11 與 22 保留不縮減。</p>
+            </article>
+            <article class="card">
+              <span class="card__tag" data-i18n="n.r.more">More numbers</span>
+              <h3 data-i18n="n.r.more.t">你的其他數字</h3>
+              <dl data-out="others"></dl>
+            </article>
+          </div>
+
+          <article class="card pending">
+            <span class="card__tag" data-i18n="n.r.meaning">Meaning</span>
+            <h3 data-i18n="n.r.meaning.t">這個數字的解讀</h3>
+            <p class="pending__note" data-i18n="n.r.meaning.d">解讀文字正在由知己編輯撰寫與審核，完成後會出現在這裡。我們不想用未經審核的文字描述你。</p>
+          </article>
+
+          <div class="section__head">
+            <p class="eyebrow" data-i18n="n.q.eyebrow">Reflect</p>
+            <h2 class="title" data-i18n="n.q.title">三個留給自己的問題</h2>
+            <p class="lede" data-i18n="n.q.lede">不用寫給任何人看。這些文字只留在你的瀏覽器畫面上，不會被送出或儲存。</p>
+          </div>
+          <div class="questions">
+            <div class="question"><p data-i18n="n.q.1">最近一次讓你覺得「這很像我」的時刻，是什麼？</p><textarea name="reflection-1" aria-label="回答 1" data-i18n-aria="n.q.a1"></textarea></div>
+            <div class="question"><p data-i18n="n.q.2">有什麼事情，你其實很想開始，卻一直在等「準備好」？</p><textarea name="reflection-2" aria-label="回答 2" data-i18n-aria="n.q.a2"></textarea></div>
+            <div class="question"><p data-i18n="n.q.3">如果明天的你多信任自己一點點，你會先做哪一件小事？</p><textarea name="reflection-3" aria-label="回答 3" data-i18n-aria="n.q.a3"></textarea></div>
+          </div>
+
+          <div class="section__head">
+            <p class="eyebrow" data-i18n="n.s.eyebrow">Share</p>
+            <h2 class="title" data-i18n="n.s.title">你的特質卡</h2>
+          </div>
+          <div class="share-card" aria-label="分享卡預覽" data-i18n-aria="n.s.aria">
+            <span class="share-card__top">Life Path</span>
+            <div>
+              <svg class="sparkle sparkle--sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C12.6 7.2 16.8 11.4 24 12 16.8 12.6 12.6 16.8 12 24 11.4 16.8 7.2 12.6 0 12 7.2 11.4 11.4 7.2 12 0Z"/></svg>
+              <div class="share-card__num" data-out="lp"></div>
+              <div class="share-card__label" data-i18n="n.r.label">生命靈數</div>
+            </div>
+            <div class="share-card__brand"><b>知己</b><span>SOLU · Soul + You</span></div>
+          </div>
+
+          <div class="hero__actions">
+            <button class="btn btn--ghost" type="button" data-restart data-i18n="n.again">重新計算</button>
+            <a class="btn btn--primary" href="./" data-i18n="n.home">回到首頁</a>
+          </div>
+          <p class="disclaimer" data-i18n="n.disclaimer">生命靈數是一種象徵性的自我探索工具，不是科學驗證的人格測驗，也不預測未來。名稱雖借用畢達哥拉斯，但我們查到最早描述這套算法的英文著作出版於 1908 年。</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

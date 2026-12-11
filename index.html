@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-mode="static">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>知己 SOLU — 陪你認識自己</title>
+  <meta name="description" content="知己 SOLU：結合東西方傳統象徵系統、自我探索問卷與反思練習，陪伴你認識自己、理解自己、成為自己。">
+  <meta name="theme-color" content="#f6d3c4">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="home">
+  <div class="aura" aria-hidden="true">
+    <div class="aura__blob aura__blob--1"></div><div class="aura__blob aura__blob--2"></div>
+    <div class="aura__blob aura__blob--3"></div><div class="aura__blob aura__blob--4"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="shell topbar">
+    <a class="wordmark" href="./" aria-label="知己 SOLU 首頁">
+      <span class="wordmark__zh">知己</span><span class="wordmark__en">SOLU</span>
+    </a>
+    <button class="lang" type="button" data-lang-toggle>EN</button>
+  </header>
+
+  <main>
+    <section class="shell hero">
+      <div class="hero__inner">
+        <svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C12.6 7.2 16.8 11.4 24 12 16.8 12.6 12.6 16.8 12 24 11.4 16.8 7.2 12.6 0 12 7.2 11.4 11.4 7.2 12 0Z"/></svg>
+        <p class="eyebrow" data-i18n="hero.eyebrow">Soul + You</p>
+        <h1 class="display" data-i18n-html="hero.title">人生最重要的一段關係，<br>是<em>你與自己</em>的關係。</h1>
+
+        <div class="hero__orb-wrap" aria-hidden="true">
+          <svg class="sparkle sparkle--float sparkle--lg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.6 7.2 16.8 11.4 24 12 16.8 12.6 12.6 16.8 12 24 11.4 16.8 7.2 12.6 0 12 7.2 11.4 11.4 7.2 12 0Z"/></svg>
+          <svg class="sparkle sparkle--float" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.6 7.2 16.8 11.4 24 12 16.8 12.6 12.6 16.8 12 24 11.4 16.8 7.2 12.6 0 12 7.2 11.4 11.4 7.2 12 0Z"/></svg>
+          <div class="orb"></div>
+        </div>
+
+        <p class="subtitle" data-i18n="hero.subtitle">Understand yourself. Find your own path.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="numerology.html">
+            <span data-i18n="hero.cta">免費開始・你的生命靈數</span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#systems" data-i18n="hero.more">了解知己</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section" id="systems">
+      <div class="section__head">
+        <p class="eyebrow" data-i18n="systems.eyebrow">Four Lenses</p>
+        <h2 class="title" data-i18n="systems.title">四種看見自己的角度</h2>
+        <p class="lede" data-i18n="systems.lede">每一套系統都由獨立程式計算，再由你自己決定哪些描述貼近你。</p>
+      </div>
+      <div class="grid-4">
+        <article class="card system-card">
+          <div class="system-card__glyph" aria-hidden="true">數</div>
+          <span class="card__tag" data-i18n="sys.num.tag">Numerology</span>
+          <h3 data-i18n="sys.num.name">生命靈數</h3>
+          <p data-i18n="sys.num.desc">從出生日期與名字推算的數字，作為思考個人節奏的起點。</p>
+        </article>
+        <article class="card system-card">
+          <div class="system-card__glyph" aria-hidden="true">命</div>
+          <span class="card__tag" data-i18n="sys.bazi.tag">BaZi</span>
+          <h3 data-i18n="sys.bazi.name">八字</h3>
+          <p data-i18n="sys.bazi.desc">以出生時刻的天干地支，觀看五行之間的平衡與流動。</p>
+        </article>
+        <article class="card system-card">
+          <div class="system-card__glyph" aria-hidden="true">星</div>
+          <span class="card__tag" data-i18n="sys.ziwei.tag">Zi Wei Dou Shu</span>
+          <h3 data-i18n="sys.ziwei.name">紫微斗數</h3>
+          <p data-i18n="sys.ziwei.desc">以十二宮位與星曜組合，描繪生活不同面向的象徵地圖。</p>
+        </article>
+        <article class="card system-card">
+          <div class="system-card__glyph" aria-hidden="true">宿</div>
+          <span class="card__tag" data-i18n="sys.astro.tag">Astrology</span>
+          <h3 data-i18n="sys.astro.name">西洋星盤</h3>
+          <p data-i18n="sys.astro.desc">以出生當下的行星位置與宮位，提供另一種自我描述的語言。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell section">
+      <div class="section__head">
+        <p class="eyebrow" data-i18n="pr.eyebrow">Our Promise</p>
+        <h2 class="title" data-i18n="pr.title">知己的承諾</h2>
+      </div>
+      <div class="principles">
+        <div class="principle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C12.6 7.2 16.8 11.4 24 12 16.8 12.6 12.6 16.8 12 24 11.4 16.8 7.2 12.6 0 12 7.2 11.4 11.4 7.2 12 0Z"/></svg>
+          <div><strong data-i18n="pr.1.t">不恐嚇，不講宿命</strong><span data-i18n="pr.1.d">傳統系統是象徵與提問，不是對未來的判決。</span></div>
+        </div>
+        <div class="principle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C12.6 7.2 16.8 11.4 24 12 16.8 12.6 12.6 16.8 12 24 11.4 16.8 7.2 12.6 0 12 7.2 11.4 11.4 7.2 12 0Z"/></svg>
+          <div><strong data-i18n="pr.2.t">命盤由程式計算</strong><span data-i18n="pr.2.d">排盤不交給 AI 猜測，不確定的地方會直接告訴你。</span></div>
+        </div>
+        <div class="principle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C12.6 7.2 16.8 11.4 24 12 16.8 12.6 12.6 16.8 12 24 11.4 16.8 7.2 12.6 0 12 7.2 11.4 11.4 7.2 12 0Z"/></svg>
+          <div><strong data-i18n="pr.3.t">不知道出生時間也沒關係</strong><span data-i18n="pr.3.d">我們不會替你假設一個時間，只提供能確定的部分。</span></div>
+        </div>
+        <div class="principle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C12.6 7.2 16.8 11.4 24 12 16.8 12.6 12.6 16.8 12 24 11.4 16.8 7.2 12.6 0 12 7.2 11.4 11.4 7.2 12 0Z"/></svg>
+          <div><strong data-i18n="pr.4.t">你的資料只屬於你</strong><span data-i18n="pr.4.d">日記與反思不會在未經你同意下用於任何模型訓練。</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <div class="caps-row"><span data-i18n="ft.1">Self-discovery</span><span data-i18n="ft.2">Reflection</span><span data-i18n="ft.3">Growth</span></div>
+    <p class="small" data-i18n="ft.note">知己 SOLU 提供的是自我探索的象徵工具，不是科學預測，也不能取代醫療或心理專業協助。</p>
+  </footer>
+</body>
+</html>
