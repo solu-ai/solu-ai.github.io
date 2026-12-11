@@ -385,3 +385,8 @@ a { color: inherit; }
 .facets__down svg { width: 22px; height: 22px; }
 @media (max-width: 560px) { .facet b { font-size: 15px; } .facet span { font-size: 11px; letter-spacing: 0; } }
 .sys-card__facet { margin-top: -8px !important; color: var(--ember) !important; letter-spacing: 0.2em; font-size: 14px; }
+.display--sm { font-size: clamp(24px, 4vw, 40px); }
+.step__panel .facets { margin: 8px auto 40px; }
+.sys-fit { display: grid; gap: 10px; padding: 16px 18px; border-radius: 20px; background: rgba(255, 240, 234, 0.75); border: 1px solid rgba(242, 134, 149, 0.3); }
+.sys-fit__head { color: var(--ink) !important; font-weight: 400 !important; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.sys-fit__head b { font-family: var(--serif-zh); font-weight: 500; font-size: 20px; letter-spacing: 0.14em; color: var(--ember); }

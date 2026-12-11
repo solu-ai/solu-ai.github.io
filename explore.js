@@ -19,6 +19,7 @@ const T = {
     coreCount: (n, of) => `${n}/${of} 套系統${n >= 2 ? '一致' : '提到'}`, coreSub: '你的核心天賦',
     cNum: (v) => `數字 ${v}`, cDm: (z, el) => `日主 ${z}${el}`, cPalace: (x) => `命宮 ${x}`, cSun: (x) => `太陽 ${x}`, cMoon: (x) => `月亮 ${x}`,
     cPending: '待定', cNeedTime: '需要出生時間', cNeedGender: '需要性別', cBorrowed: '（借遷移宮）',
+    fitHead: (f) => `從「${f}」來看，你偏向`,
     workEyebrow: 'Work Compass', workTitle: '你的工作方向', workLede: '把共鳴最強的兩個主題放在一起看，會比單看一個更具體。',
     pairTag: '你的組合', tryJobs: '可以試試的工作', envTitle: '適合你的工作環境', stepsTitle: '這個月就能做的三件小事',
     jobsNote: '這些是可以嘗試的方向，不是唯一答案。真正適不適合，做做看最準。',
@@ -33,7 +34,7 @@ const T = {
     onlyBy: (s) => `只有${s}提到`,
     quiet: (s) => `這次比較少被提到的面向：${s}。少被提到不代表你沒有，只是這幾個位置沒有特別強調。`,
     needsTitle: '需要出生時間才能確定的部分', needsLede: '這些項目會隨出生時刻改變。我們沒有替你假設時間，所以它們沒有列入上面的對照。',
-    sysEyebrow: 'Four Systems', sysTitle: '四套系統各自怎麼說',
+    sysEyebrow: 'Four Systems', sysTitle: '你的四種盤',
     raw: '完整排盤資料（對照驗證用）', notCounted: '這套系統這次沒有可以列入對照的項目。',
     verifyEyebrow: 'Verify', verifyTitle: '想要對照驗證？',
     verifyLede: '你可以把上面的排盤資料拿去和其他排盤軟體或老師的結果比對。不同軟體的流派設定不同時，結果可能不一樣，以下是我們用的設定：',
@@ -73,6 +74,7 @@ const T = {
     coreCount: (n, of) => (n >= 2 ? `${n}/${of} systems agree` : `${n}/${of} system mentions this`), coreSub: 'Your core gift',
     cNum: (v) => `Number ${v}`, cDm: (z, el) => `Day Master ${z} ${el}`, cPalace: (x) => `Life palace ${x}`, cSun: (x) => `Sun ${x}`, cMoon: (x) => `Moon ${x}`,
     cPending: 'Pending', cNeedTime: 'Needs birth time', cNeedGender: 'Needs gender', cBorrowed: '(borrowed)',
+    fitHead: (f) => `Through ${f.toLowerCase()}, you lean towards`,
     workEyebrow: 'Work Compass', workTitle: 'Your work directions', workLede: 'Reading your two strongest themes together is more specific than either alone.',
     pairTag: 'Your combination', tryJobs: 'Jobs worth trying', envTitle: 'Where you may work best', stepsTitle: 'Three small things to try this month',
     jobsNote: 'These are directions to try, not the only answers. Trying is the best way to find out what fits.',
@@ -87,7 +89,7 @@ const T = {
     onlyBy: (s) => `Only ${s}`,
     quiet: (s) => `Less mentioned this time: ${s}. That does not mean you lack them; these particular placements just do not emphasise them.`,
     needsTitle: 'What needs a birth time', needsLede: 'These depend on the exact moment of birth. We did not assume a time for you, so they are left out of the comparison above.',
-    sysEyebrow: 'Four Systems', sysTitle: 'What each system says',
+    sysEyebrow: 'Four Systems', sysTitle: 'Your four charts',
     raw: 'Full chart data (for checking)', notCounted: 'Nothing from this system could be included in the comparison this time.',
     verifyEyebrow: 'Verify', verifyTitle: 'Want to check the charts?',
     verifyLede: 'You can compare the chart data above with other software or a practitioner. Results can differ when settings differ; these are ours:',
@@ -323,6 +325,15 @@ function evidenceChip(e) {
   return h('li', 'chip', h('span', 'chip__sys', sysName(e.system)), L(e.label), e.certainty === 'self-reported' ? h('span', 'chip__note', lang === 'en' ? '(your time window)' : '（依自述時段）') : null);
 }
 
+// 單一系統的主題傾向：這套盤的確定項目最常指向的主題
+function systemFit(ev) {
+  if (!ev.length) return null;
+  const count = {};
+  for (const e of ev) for (const t of e.themes) count[t] = (count[t] ?? 0) + 1;
+  const key = E.THEME_KEYS.slice().sort((a, b) => (count[b] ?? 0) - (count[a] ?? 0) || E.THEME_KEYS.indexOf(a) - E.THEME_KEYS.indexOf(b))[0];
+  return themeText(key);
+}
+
 function jobChips(list) {
   return h('ul', 'chips chips--jobs', list.map((x) => h('li', 'chip chip--job', x)));
 }
@@ -448,11 +459,17 @@ function render() {
   // 四面鏡子
   root.append(
     h('p', 'eyebrow', tr('eyebrow')),
-    h('h1', 'title', tr('heading')),
     mirror(p, charts),
     h('p', 'lede', tr('used')(p.systems_contributing.map(sysName).join(lang === 'en' ? ' · ' : '・'))),
   );
   root.append(...workSection(p));
+
+  // 四套系統
+  root.append(sectionHead(tr('sysEyebrow'), tr('sysTitle')));
+  const grid = h('div', 'sys-grid');
+  for (const s of E.SYSTEMS) grid.append(systemCard(s, p.evidence.filter((e) => e.system === s), charts[s], errors[s]));
+  root.append(grid);
+
 
   root.append(h('aside', 'notice', h('strong', null, tr('draftTitle')), h('p', null, tr('draft'))));
 
@@ -474,12 +491,6 @@ function render() {
       h('ul', 'plain', p.needs_time.map((n) => h('li', null, h('span', 'chip__sys', sysName(n.system)), L(n)))),
     ));
   }
-
-  // 四套系統
-  root.append(sectionHead(tr('sysEyebrow'), tr('sysTitle')));
-  const grid = h('div', 'sys-grid');
-  for (const s of E.SYSTEMS) grid.append(systemCard(s, p.evidence.filter((e) => e.system === s), charts[s], errors[s]));
-  root.append(grid);
 
   // 對照驗證
   const settings = [];
@@ -524,6 +535,12 @@ function systemCard(s, ev, chart, error) {
     }
   } else if (!reason) {
     card.append(h('p', 'small', tr('notCounted')));
+  }
+  const fit = systemFit(ev);
+  if (fit) {
+    card.append(h('div', 'sys-fit',
+      h('p', 'sys-fit__head', tr('fitHead')(FACET[s][lang === 'en' ? 1 : 0].replace(/^看/, '')), h('b', null, fit.title)),
+      jobChips(fit.jobs.slice(0, 5))));
   }
   const raw = rawData(s, chart);
   if (raw) {
